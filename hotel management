@@ -1,0 +1,118 @@
+import java.util.*;
+
+class Room {
+    int roomNumber;
+    String customerName;
+    boolean isBooked;
+
+    Room(int roomNumber) {
+        this.roomNumber = roomNumber;
+        this.isBooked = false;
+        this.customerName = "";
+    }
+
+    void bookRoom(String customerName) {
+        if (!isBooked) {
+            this.customerName = customerName;
+            this.isBooked = true;
+            System.out.println("✅ Room " + roomNumber + " booked successfully for " + customerName);
+        } else {
+            System.out.println("❌ Room " + roomNumber + " is already booked!");
+        }
+    }
+
+    void checkout() {
+        if (isBooked) {
+            System.out.println("👋 " + customerName + " checked out from room " + roomNumber);
+            this.customerName = "";
+            this.isBooked = false;
+        } else {
+            System.out.println("❌ Room " + roomNumber + " is not booked!");
+        }
+    }
+
+    void showDetails() {
+        System.out.println("Room No: " + roomNumber + 
+                           " | Status: " + (isBooked ? "Booked by " + customerName : "Available"));
+    }
+}
+
+public class HotelManagement {
+    static Scanner sc = new Scanner(System.in);
+    static Room[] rooms;
+
+    public static void main(String[] args) {
+        initializeRooms(5); // 5 rooms for demo
+        int choice;
+
+        do {
+            System.out.println("\n===== HOTEL MANAGEMENT SYSTEM =====");
+            System.out.println("1. Show All Rooms");
+            System.out.println("2. Book a Room");
+            System.out.println("3. Check Out");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    showAllRooms();
+                    break;
+                case 2:
+                    bookRoom();
+                    break;
+                case 3:
+                    checkout();
+                    break;
+                case 4:
+                    System.out.println("🏁 Exiting system. Thank you!");
+                    break;
+                default:
+                    System.out.println("❌ Invalid choice!");
+            }
+        } while (choice != 4);
+    }
+
+    static void initializeRooms(int n) {
+        rooms = new Room[n];
+        for (int i = 0; i < n; i++) {
+            rooms[i] = new Room(100 + i + 1); // e.g., 101, 102, ...
+        }
+    }
+
+    static void showAllRooms() {
+        System.out.println("\n--- Room Details ---");
+        for (Room room : rooms) {
+            room.showDetails();
+        }
+    }
+
+    static void bookRoom() {
+        System.out.print("Enter room number to book: ");
+        int roomNo = sc.nextInt();
+        sc.nextLine(); // clear buffer
+        System.out.print("Enter customer name: ");
+        String name = sc.nextLine();
+
+        for (Room room : rooms) {
+            if (room.roomNumber == roomNo) {
+                room.bookRoom(name);
+                return;
+            }
+        }
+        System.out.println("❌ Room number not found!");
+    }
+
+    static void checkout() {
+        System.out.print("Enter room number to check out: ");
+        int roomNo = sc.nextInt();
+
+        for (Room room : rooms) {
+            if (room.roomNumber == roomNo) {
+                room.checkout();
+                return;
+            }
+        }
+        System.out.println("❌ Room number not found!");
+    }
+}
